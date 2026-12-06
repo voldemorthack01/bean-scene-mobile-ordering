@@ -5,6 +5,9 @@ const mongoose = require('mongoose')
 const authRoutes = require('./routes/authRoutes')
 const categoryRoutes = require('./routes/categoryRoutes')
 const menuItemRoutes = require('./routes/menuItemRoutes')
+const orderRoutes = require('./routes/orderRoutes')
+const staffRoutes = require('./routes/staffRoutes')
+const reportRoutes = require('./routes/reportRoutes')
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler')
 
 /**
@@ -68,6 +71,9 @@ function createApp () {
   app.use('/api/auth', authRoutes)
   app.use('/api/categories', categoryRoutes)
   app.use('/api/menu-items', menuItemRoutes)
+  app.use('/api/orders', orderRoutes)
+  app.use('/api/staff', staffRoutes)
+  app.use('/api/reports', reportRoutes)
 
   app.use(notFoundHandler)
   app.use(errorHandler)

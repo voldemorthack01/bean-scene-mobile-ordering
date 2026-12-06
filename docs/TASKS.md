@@ -16,7 +16,7 @@ Status key: `[ ]` Pending | `[-]` In Progress | `[x]` Complete
 - [x] **Task 1.3: Categories & Menu Items CRUD Endpoints**
   - Implement `GET/POST/PUT/DELETE` for `/api/categories` and `/api/menu-items` (single + multiple, query filtering, Manager-only writes, clean `400`/`404` on bad or missing IDs).
   - *Evidence unlocked:* 3.1.10–3.1.17, 3.2.16, 3.2.17.
-- [ ] **Task 1.4: Orders CRUD, Staff CRUD & Reports Aggregation Endpoints**
+- [x] **Task 1.4: Orders CRUD, Staff CRUD & Reports Aggregation Endpoints**
   - Implement `/api/orders` (table validation `M1`–`B10`, auto area mapping, total calculation, status updates), `/api/staff` (Manager-only), and `/api/reports/orders` (MongoDB aggregation pipeline).
   - *Evidence unlocked:* 3.2.15, 3.2.16, 3.2.19.
 - [ ] **Task 1.5: Swagger/OpenAPI Documentation (`/api-docs`) & Render Deployment Prep**

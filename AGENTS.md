@@ -48,4 +48,3 @@ Internal staff-only mobile ordering system for **Bean Scene** restaurant (develo
 3. Update the task status in `docs/TASKS.md` when finished and list exact verification steps I should run myself.
 4. Do NOT write automated test suites unless explicitly requested in the task.
 5. Do NOT auto-commit to Git; I will review the diff and commit manually.
-6. NEVER run recursive file listings (`Get-ChildItem -Recurse` / `find`) on `backend/`, `mobile-app/`, or the repo root because `node_modules` is inside OneDrive. Only list inside `backend/src/` or `mobile-app/src/`.
