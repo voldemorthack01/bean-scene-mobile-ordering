@@ -3,7 +3,7 @@
 Status key: `[ ]` Pending | `[-]` In Progress | `[x]` Complete
 
 ## Phase 1 — Backend REST API & MongoDB Atlas (`backend/`)
-- [ ] **Task 1.1: Backend Scaffold, MongoDB Atlas Connection & Mongoose Models**
+- [x] **Task 1.1: Backend Scaffold, MongoDB Atlas Connection & Mongoose Models**
   - Initialise `backend/package.json`, `.env.example`, Express app (`src/app.js`, `src/server.js`), CORS (explicit `OPTIONS` pre-flight), Helmet, graceful `SIGINT` DB close.
   - Create Mongoose models (`StaffUser`, `Category`, `MenuItem` with `Decimal128` + embedded `metadata` + `{ categoryId: 1, name: 1 }` index, `Order` with `{ status: 1, createdAt: -1 }` sort index, `SessionLog` with TTL index).
   - Create `src/scripts/seed.js` seeding 1 Manager, 1 Staff user, all 6 categories, 12+ realistic menu items (including accented `"Entrées"` items), and sample orders.
