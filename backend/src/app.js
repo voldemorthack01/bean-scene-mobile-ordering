@@ -2,6 +2,8 @@ const express = require('express')
 const cors = require('cors')
 const helmet = require('helmet')
 const mongoose = require('mongoose')
+const swaggerUi = require('swagger-ui-express')
+const { swaggerSpec } = require('./config/swagger')
 const authRoutes = require('./routes/authRoutes')
 const categoryRoutes = require('./routes/categoryRoutes')
 const menuItemRoutes = require('./routes/menuItemRoutes')
@@ -52,11 +54,35 @@ function createApp () {
   app.use(express.json({ limit: '1mb' }))
 
   /**
-   * Public health check endpoint returning service and database connection status.
-   *
-   * @param {import('express').Request} req - Express request object.
-   * @param {import('express').Response} res - Express response object.
-   * @returns {void}
+   * @swagger
+   * /api/health:
+   *   get:
+   *     tags:
+   *       - Health
+   *     summary: Check API and MongoDB connection health
+   *     security: []
+   *     responses:
+   *       200:
+   *         description: Service and database status
+   *         content:
+   *           application/json:
+   *             schema:
+   *               type: object
+   *               properties:
+   *                 status:
+   *                   type: string
+   *                   example: ok
+   *                 service:
+   *                   type: string
+   *                   example: bean-scene-api
+   *                 database:
+   *                   type: string
+   *                   enum: [disconnected, connected, connecting, disconnecting, unknown]
+   *                   example: connected
+   *                 timestamp:
+   *                   type: string
+   *                   format: date-time
+   *                   example: 2026-03-01T12:00:00.000Z
    */
   app.get('/api/health', (req, res) => {
     const dbState = READY_STATE_LABELS[mongoose.connection.readyState] || 'unknown'
@@ -74,6 +100,14 @@ function createApp () {
   app.use('/api/orders', orderRoutes)
   app.use('/api/staff', staffRoutes)
   app.use('/api/reports', reportRoutes)
+
+  app.get('/api-docs.json', (req, res) => {
+    res.setHeader('Content-Type', 'application/json')
+    res.status(200).send(swaggerSpec)
+  })
+  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
+    customSiteTitle: 'Bean Scene API Docs'
+  }))
 
   app.use(notFoundHandler)
   app.use(errorHandler)
