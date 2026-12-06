@@ -19,12 +19,12 @@ Status key: `[ ]` Pending | `[-]` In Progress | `[x]` Complete
 - [x] **Task 1.4: Orders CRUD, Staff CRUD & Reports Aggregation Endpoints**
   - Implement `/api/orders` (table validation `M1`–`B10`, auto area mapping, total calculation, status updates), `/api/staff` (Manager-only), and `/api/reports/orders` (MongoDB aggregation pipeline).
   - *Evidence unlocked:* 3.2.15, 3.2.16, 3.2.19.
-- [ ] **Task 1.5: Swagger/OpenAPI Documentation (`/api-docs`) & Render Deployment Prep**
+- [x] **Task 1.5: Swagger/OpenAPI Documentation (`/api-docs`) & Render Deployment Prep**
   - Add JSDoc `@swagger` OpenAPI 3.0 specs for all endpoints and schemas, mount `/api-docs`, verify every endpoint + `404` in Swagger UI and Postman, and verify `npm start` works cleanly for Render deployment.
   - *Evidence unlocked:* 3.2.26, 3.2.27, 4.3.
 
 ## Phase 2 — Mobile App Core Architecture (`mobile-app/`)
-- [ ] **Task 2.1: Expo App Init, Bean Scene Theme, Fonts & Logo Component**
+- [x] **Task 2.1: Expo App Init, Bean Scene Theme, Fonts & Logo Component**
   - Scaffold Expo blank JS project in `mobile-app/`, install React Native Paper v5 + Navigation + required Expo packages via `npx expo install`.
   - Copy Bean Scene fonts (`OpenSans`, `Tangerine`) and logos from `../assets/` into `mobile-app/assets/`.
   - Create `src/theme/beanSceneTheme.js`, `src/components/BeanSceneLogo.js`, `src/components/ErrorBoundary.js`, and font loading in `App.js`.

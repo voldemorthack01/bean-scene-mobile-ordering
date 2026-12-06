@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "Bean Scene Ordering",
+    "slug": "bean-scene-ordering",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/images/android-chrome-512x512.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/images/logo-secondary-transparent.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#083944"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "au.com.beanscene.ordering",
+      "adaptiveIcon": {
+        "backgroundColor": "#083944",
+        "foregroundImage": "./assets/images/android-chrome-512x512.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/images/android-chrome-512x512.png"
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}
