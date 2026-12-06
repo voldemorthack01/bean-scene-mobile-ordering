@@ -2,6 +2,8 @@ const express = require('express')
 const cors = require('cors')
 const helmet = require('helmet')
 const mongoose = require('mongoose')
+const authRoutes = require('./routes/authRoutes')
+const { notFoundHandler, errorHandler } = require('./middleware/errorHandler')
 
 /**
  * Builds the CORS configuration from CORS_ORIGIN for API and OPTIONS pre-flight requests.
@@ -60,6 +62,11 @@ function createApp () {
       timestamp: new Date().toISOString()
     })
   })
+
+  app.use('/api/auth', authRoutes)
+
+  app.use(notFoundHandler)
+  app.use(errorHandler)
 
   return app
 }
