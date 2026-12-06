@@ -3,6 +3,8 @@ const cors = require('cors')
 const helmet = require('helmet')
 const mongoose = require('mongoose')
 const authRoutes = require('./routes/authRoutes')
+const categoryRoutes = require('./routes/categoryRoutes')
+const menuItemRoutes = require('./routes/menuItemRoutes')
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler')
 
 /**
@@ -64,6 +66,8 @@ function createApp () {
   })
 
   app.use('/api/auth', authRoutes)
+  app.use('/api/categories', categoryRoutes)
+  app.use('/api/menu-items', menuItemRoutes)
 
   app.use(notFoundHandler)
   app.use(errorHandler)

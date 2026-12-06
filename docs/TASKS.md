@@ -8,12 +8,12 @@ Status key: `[ ]` Pending | `[-]` In Progress | `[x]` Complete
   - Create Mongoose models (`StaffUser`, `Category`, `MenuItem` with `Decimal128` + embedded `metadata` + `{ categoryId: 1, name: 1 }` index, `Order` with `{ status: 1, createdAt: -1 }` sort index, `SessionLog` with TTL index).
   - Create `src/scripts/seed.js` seeding 1 Manager, 1 Staff user, all 6 categories, 12+ realistic menu items (including accented `"Entrées"` items), and sample orders.
   - *Evidence unlocked:* 3.1.1, 3.1.3, 3.1.5, 3.1.7, 3.1.8, 3.1.9, 3.1.18, 3.2.11.
-- [ ] **Task 1.2: Auth, JWT Security, RBAC Middleware & DTO Layer**
+- [x] **Task 1.2: Auth, JWT Security, RBAC Middleware & DTO Layer**
   - Build `src/dtos/` (`staffDto.js`, `categoryDto.js`, `menuItemDto.js`, `orderDto.js`).
   - Build `src/middleware/authMiddleware.js` (`authenticateToken`, `requireManager`), `src/middleware/errorHandler.js`, and password complexity validator.
   - Implement `/api/auth/login` (writes `SessionLog` for TTL proof) and `/api/auth/me`.
   - *Evidence unlocked:* 3.2.17, 3.2.19.
-- [ ] **Task 1.3: Categories & Menu Items CRUD Endpoints**
+- [x] **Task 1.3: Categories & Menu Items CRUD Endpoints**
   - Implement `GET/POST/PUT/DELETE` for `/api/categories` and `/api/menu-items` (single + multiple, query filtering, Manager-only writes, clean `400`/`404` on bad or missing IDs).
   - *Evidence unlocked:* 3.1.10–3.1.17, 3.2.16, 3.2.17.
 - [ ] **Task 1.4: Orders CRUD, Staff CRUD & Reports Aggregation Endpoints**

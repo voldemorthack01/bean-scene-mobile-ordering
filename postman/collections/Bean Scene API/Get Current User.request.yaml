@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:5000/api/auth/me
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{manager}}"
+order: 2000

@@ -1,0 +1,16 @@
+$kind: collection
+variables:
+  - key: json_web_token_09tp
+    secret: true
+    disabled: false
+  - key: staff
+    value: ""
+    disabled: false
+auth:
+  - id: d969f291-49c9-4fbd-8534-43084bed3013
+    type: bearer
+    name: Bearer Token
+    credentials:
+      token: "{{staff2}}"
+    rules:
+      url: http://localhost:5000/api/

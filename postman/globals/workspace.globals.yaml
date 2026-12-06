@@ -1,2 +1,11 @@
 name: Globals
-values: []
+values:
+  - key: manager
+    enabled: true
+    secret: true
+  - key: staff
+    enabled: true
+    secret: true
+  - key: staff
+    enabled: true
+    secret: true
