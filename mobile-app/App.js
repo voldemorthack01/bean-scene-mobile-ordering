@@ -8,6 +8,7 @@ import { ActivityIndicator, PaperProvider } from 'react-native-paper'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import ErrorBoundary from './src/components/ErrorBoundary.js'
 import { AuthProvider } from './src/context/AuthContext.js'
+import { CartProvider } from './src/context/CartContext.js'
 import { NetworkProvider } from './src/context/NetworkContext.js'
 import AppNavigator from './src/navigation/AppNavigator.js'
 import { BEAN_SCENE_COLORS, beanSceneTheme } from './src/theme/beanSceneTheme.js'
@@ -46,7 +47,9 @@ export default function App () {
             ) : (
               <AuthProvider>
                 <NetworkProvider>
-                  <AppNavigator />
+                  <CartProvider>
+                    <AppNavigator />
+                  </CartProvider>
                 </NetworkProvider>
               </AuthProvider>
             )}

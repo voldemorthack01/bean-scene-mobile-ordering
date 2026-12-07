@@ -42,7 +42,7 @@ Status key: `[ ]` Pending | `[-]` In Progress | `[x]` Complete
   - *Evidence unlocked:* 3.2.4, 3.2.6, 3.2.11.
 
 ## Phase 3 — Mobile App Feature Screens (`mobile-app/`)
-- [ ] **Task 3.1: Menu Browse, Search, Offline Cache & Long-Press Detail Modal**
+- [x] **Task 3.1: Menu Browse, Search, Offline Cache & Long-Press Detail Modal**
   - Build `MenuScreen.js` with category chips, custom A–Z sort toggle, search bar using `binarySearchMenuItemByName` + filter, pull-to-refresh, `AsyncStorage` offline cache fallback, responsive 1-col / multi-col grid, and long-press ingredient/allergen modal.
   - *Evidence unlocked:* 3.2.5, 3.2.6, 3.2.12, 3.2.13, 3.2.21.
 - [ ] **Task 3.2: Order Builder / Cart Screen & Live Kitchen Orders Queue (with Swipe Gestures)**

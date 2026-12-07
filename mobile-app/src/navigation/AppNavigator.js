@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { ActivityIndicator, Icon, IconButton, Text } from 'react-native-paper'
+import { ActivityIndicator, Badge, Icon, IconButton, Text } from 'react-native-paper'
 import BeanSceneLogo from '../components/BeanSceneLogo.js'
 import OfflineBanner from '../components/OfflineBanner.js'
 import { useAuth } from '../context/AuthContext.js'
+import { useCart } from '../context/CartContext.js'
 import CartScreen from '../screens/CartScreen.js'
 import LoginScreen from '../screens/LoginScreen.js'
 import ManageMenuScreen from '../screens/ManageMenuScreen.js'
@@ -36,6 +37,7 @@ const MANAGER_TABS = [
  */
 export default function AppNavigator () {
   const { user, isBootstrapping, isAuthenticated, isManager, logout } = useAuth()
+  const { itemCount } = useCart()
   const { width } = useWindowDimensions()
   const insets = useSafeAreaInsets()
   const isWideLayout = width >= TABLET_BREAKPOINT
@@ -176,6 +178,11 @@ export default function AppNavigator () {
                         size={22}
                         color={isActive ? BEAN_SCENE_COLORS.darkBlue : BEAN_SCENE_COLORS.midBlue}
                       />
+                      {tab.key === 'Cart' && itemCount > 0 ? (
+                        <Badge size={18} style={styles.cartBadge}>
+                          {itemCount > 99 ? '99+' : itemCount}
+                        </Badge>
+                      ) : null}
                     </View>
                     <Text
                       style={[
@@ -232,6 +239,11 @@ export default function AppNavigator () {
                       size={22}
                       color={isActive ? BEAN_SCENE_COLORS.darkBlue : BEAN_SCENE_COLORS.midBlue}
                     />
+                    {tab.key === 'Cart' && itemCount > 0 ? (
+                      <Badge size={18} style={styles.cartBadge}>
+                        {itemCount > 99 ? '99+' : itemCount}
+                      </Badge>
+                    ) : null}
                   </View>
                   <Text
                     style={[
@@ -399,5 +411,14 @@ const styles = StyleSheet.create({
   navLabelActive: {
     fontFamily: BEAN_SCENE_FONTS.bold,
     color: BEAN_SCENE_COLORS.darkBlue
+  },
+  cartBadge: {
+    position: 'absolute',
+    top: -4,
+    right: 0,
+    backgroundColor: BEAN_SCENE_COLORS.gold,
+    color: BEAN_SCENE_COLORS.darkBlue,
+    fontFamily: BEAN_SCENE_FONTS.bold,
+    fontSize: 11
   }
 })
