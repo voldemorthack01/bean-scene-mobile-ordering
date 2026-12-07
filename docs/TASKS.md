@@ -45,7 +45,7 @@ Status key: `[ ]` Pending | `[-]` In Progress | `[x]` Complete
 - [x] **Task 3.1: Menu Browse, Search, Offline Cache & Long-Press Detail Modal**
   - Build `MenuScreen.js` with category chips, custom A–Z sort toggle, search bar using `binarySearchMenuItemByName` + filter, pull-to-refresh, `AsyncStorage` offline cache fallback, responsive 1-col / multi-col grid, and long-press ingredient/allergen modal.
   - *Evidence unlocked:* 3.2.5, 3.2.6, 3.2.12, 3.2.13, 3.2.21.
-- [ ] **Task 3.2: Order Builder / Cart Screen & Live Kitchen Orders Queue (with Swipe Gestures)**
+- [x] **Task 3.2: Order Builder / Cart Screen & Live Kitchen Orders Queue (with Swipe Gestures)**
   - Build `CartScreen.js` (Area tabs + `M1`–`B10` table selector, quantity steppers, per-item dietary/special requests, swipe-left remove, submit order).
   - Build `OrdersScreen.js` (`In-Progress` / `Completed` tabs in portrait, 2-col kitchen board in landscape, `#F8E8B5` highlighted special requests, swipe-left to mark completed, pull-to-refresh, `AppState` auto-refresh).
   - *Evidence unlocked:* 3.2.4, 3.2.5, 3.2.15.
