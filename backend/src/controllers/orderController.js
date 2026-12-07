@@ -124,6 +124,7 @@ async function getAllOrders (req, res, next) {
     const orders = await Order.find(filter)
       .populate('createdBy', 'firstName lastName')
       .sort({ createdAt: -1 })
+      .lean()
 
     res.status(200).json({
       orders: orders.map(toOrderDto)
@@ -149,7 +150,9 @@ async function getOrderById (req, res, next) {
       return
     }
 
-    const order = await Order.findById(id).populate('createdBy', 'firstName lastName')
+    const order = await Order.findById(id)
+      .populate('createdBy', 'firstName lastName')
+      .lean()
     if (!order) {
       res.status(404).json({ message: 'Order not found' })
       return

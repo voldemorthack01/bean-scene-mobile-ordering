@@ -78,6 +78,7 @@ async function getAllMenuItems (req, res, next) {
     const items = await MenuItem.find(filter)
       .populate('categoryId', 'name')
       .sort({ name: 1 })
+      .lean()
 
     res.status(200).json({
       menuItems: items.map(toMenuItemDto)
@@ -103,7 +104,9 @@ async function getMenuItemById (req, res, next) {
       return
     }
 
-    const item = await MenuItem.findById(id).populate('categoryId', 'name')
+    const item = await MenuItem.findById(id)
+      .populate('categoryId', 'name')
+      .lean()
     if (!item) {
       res.status(404).json({ message: 'Menu item not found' })
       return

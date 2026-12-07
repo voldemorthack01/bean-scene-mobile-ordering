@@ -59,7 +59,7 @@ Status key: `[ ]` Pending | `[-]` In Progress | `[x]` Complete
 - [X] **Task 4.1: Deploy Backend to Render + Verify CORS Pre-Flight & Swagger**
   - Deploy `backend/` to Render with Atlas `MONGODB_URI` & `JWT_SECRET`, point `mobile-app` API base URL to Render, capture Expo Web CORS `OPTIONS` pre-flight screenshot in DevTools.
   - *Evidence unlocked:* 3.2.18, 4.3.
-- [ ] **Task 4.2: MongoDB Compass Evidence, Debugging & Bug/Optimisation Log**
+- [x] **Task 4.2: MongoDB Compass Evidence, Debugging & Bug/Optimisation Log**
   - Capture all MongoDB Compass / `mongosh` screenshots (3.1.1–3.1.22), VS Code breakpoint debug screenshot (3.2.23), Postman/DevTools debug screenshot (3.2.22), 3 before/after bug fixes (3.2.24), and 2 before/after optimisations (3.2.25).
 - [ ] **Task 4.3: Emulator + Motorola Phone Testing & Expo EAS APK Release**
   - Configure `eas.json` (`"buildType": "apk"` under `preview`), run `eas build --platform android --profile preview`, install APK on Android Tablet AVD + Motorola phone, publish APK on GitHub Releases, complete Testing Checklist (4.4), and record audio walkthrough video.
