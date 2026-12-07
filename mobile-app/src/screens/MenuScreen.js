@@ -410,13 +410,20 @@ export default function MenuScreen ({ onNavigate }) {
 
   const formattedCachedTime = useMemo(() => formatCachedTimestamp(cachedAt), [cachedAt])
 
+  const extraGridData = useMemo(() => ({
+    selectedCategoryId,
+    sortDirection,
+    searchQuery,
+    numColumns
+  }), [selectedCategoryId, sortDirection, searchQuery, numColumns])
+
   const renderMenuGridItem = useCallback(({ item }) => {
     const categoryLabel = item.categoryName || categoryNameById[String(item.categoryId || '')] || ''
     return (
       <View
         style={[
           styles.gridCell,
-          numColumns > 1 && { maxWidth: `${100 / numColumns}%` }
+          numColumns > 1 ? { width: `${100 / numColumns}%` } : styles.gridCellSingle
         ]}
       >
         <MenuItemCard
@@ -445,7 +452,7 @@ export default function MenuScreen ({ onNavigate }) {
         <View style={styles.exactMatchBanner}>
           <View style={styles.exactMatchInfo}>
             <View style={styles.exactMatchLabelRow}>
-              <Icon source='magnify-check' size={18} color={BEAN_SCENE_COLORS.darkBlue} />
+              <Icon source='check-decagram' size={18} color={BEAN_SCENE_COLORS.darkBlue} />
               <Text style={styles.exactMatchBadge}>Exact Match</Text>
             </View>
             <Text style={styles.exactMatchTitle} numberOfLines={1}>
@@ -584,12 +591,15 @@ export default function MenuScreen ({ onNavigate }) {
           key={`menu-grid-${numColumns}`}
           style={styles.menuList}
           data={filteredAndSortedItems}
-          extraData={`${selectedCategoryId}-${sortDirection}-${searchQuery}`}
+          extraData={extraGridData}
           keyExtractor={(item) => item.id || item.name}
           numColumns={numColumns}
           renderItem={renderMenuGridItem}
           ListHeaderComponent={listHeader}
-          contentContainerStyle={styles.gridContent}
+          contentContainerStyle={[
+            styles.gridContent,
+            filteredAndSortedItems.length === 0 && styles.gridContentEmpty
+          ]}
           columnWrapperStyle={numColumns > 1 ? styles.gridColumnWrapper : undefined}
           removeClippedSubviews={false}
           refreshControl={
@@ -747,6 +757,8 @@ export default function MenuScreen ({ onNavigate }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    minWidth: 0,
+    minHeight: 0,
     backgroundColor: BEAN_SCENE_COLORS.white
   },
   controlsPanel: {
@@ -877,22 +889,28 @@ const styles = StyleSheet.create({
     minHeight: 40
   },
   menuList: {
-    flex: 1
+    flex: 1,
+    minHeight: 0
   },
   gridContent: {
     padding: 12,
-    paddingBottom: 24,
+    paddingBottom: 24
+  },
+  gridContentEmpty: {
     flexGrow: 1
   },
   gridColumnWrapper: {
+    flexDirection: 'row',
     alignItems: 'stretch'
   },
   gridCell: {
-    flex: 1,
     padding: 6
   },
+  gridCellSingle: {
+    width: '100%'
+  },
   card: {
-    flex: 1,
+    flexGrow: 1,
     backgroundColor: BEAN_SCENE_COLORS.white,
     borderColor: BEAN_SCENE_COLORS.lightGrey,
     borderRadius: 10,
@@ -900,7 +918,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between'
   },
   cardPressable: {
-    flex: 1
+    flexGrow: 1
   },
   cardPressed: {
     opacity: 0.9

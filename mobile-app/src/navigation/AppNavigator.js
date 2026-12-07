@@ -338,14 +338,19 @@ const styles = StyleSheet.create({
     margin: 0
   },
   portraitBody: {
-    flex: 1
+    flex: 1,
+    minHeight: 0
   },
   wideBody: {
     flex: 1,
-    flexDirection: 'row'
+    flexDirection: 'row',
+    minWidth: 0,
+    minHeight: 0
   },
   screenArea: {
     flex: 1,
+    minWidth: 0,
+    minHeight: 0,
     backgroundColor: BEAN_SCENE_COLORS.white
   },
   navRail: {
