@@ -29,7 +29,7 @@ Status key: `[ ]` Pending | `[-]` In Progress | `[x]` Complete
   - Copy Bean Scene fonts (`OpenSans`, `Tangerine`) and logos from `../assets/` into `mobile-app/assets/`.
   - Create `src/theme/beanSceneTheme.js`, `src/components/BeanSceneLogo.js`, `src/components/ErrorBoundary.js`, and font loading in `App.js`.
   - *Evidence unlocked:* 3.2.1, 3.2.2, 3.2.10.
-- [ ] **Task 2.2: OOP Models, Modular Utils (Custom Sort, Binary Search, Pass-by-Reference), API Client & Auth**
+- [x] **Task 2.2: OOP Models, Modular Utils (Custom Sort, Binary Search, Pass-by-Reference), API Client & Auth**
   - Create OOP classes in `src/models/`: `MenuItemModel.js`, `OrderModel.js`, `StaffUserModel.js`.
   - Create `src/api/apiClient.js` (class with base URL, timeout, retry, AbortController, JWT injection) + resource APIs (`menuApi.js`, `ordersApi.js`, `staffApi.js`, `reportsApi.js`).
   - Create `src/auth/authStorage.js` (`AsyncStorage`) and `src/auth/authService.js`.
