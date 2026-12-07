@@ -365,9 +365,10 @@ export default function MenuScreen ({ onNavigate }) {
 
   const filteredAndSortedItems = useMemo(() => {
     const normalizedQuery = normalizeText(searchQuery)
+    const isAllCategory = !selectedCategoryId || String(selectedCategoryId).toLowerCase() === 'all'
 
     const filtered = menuItems.filter((item) => {
-      if (selectedCategoryId !== 'all' && String(item.categoryId || '') !== String(selectedCategoryId)) {
+      if (!isAllCategory && String(item.categoryId || '') !== String(selectedCategoryId)) {
         return false
       }
 
@@ -428,7 +429,7 @@ export default function MenuScreen ({ onNavigate }) {
     )
   }, [categoryNameById, numColumns, handleAddToOrder])
 
-  const listHeader = (
+  const listHeader = (isUsingCache || exactMatchItem) ? (
     <View style={styles.listHeaderStack}>
       {isUsingCache ? (
         <View style={styles.cacheNoticeBanner}>
@@ -478,7 +479,7 @@ export default function MenuScreen ({ onNavigate }) {
         </View>
       ) : null}
     </View>
-  )
+  ) : null
 
   const selectedCategoryLabel = selectedItem
     ? (selectedItem.categoryName || categoryNameById[String(selectedItem.categoryId || '')] || 'Menu Item')
@@ -581,13 +582,16 @@ export default function MenuScreen ({ onNavigate }) {
       ) : (
         <FlatList
           key={`menu-grid-${numColumns}`}
+          style={styles.menuList}
           data={filteredAndSortedItems}
+          extraData={`${selectedCategoryId}-${sortDirection}-${searchQuery}`}
           keyExtractor={(item) => item.id || item.name}
           numColumns={numColumns}
           renderItem={renderMenuGridItem}
           ListHeaderComponent={listHeader}
           contentContainerStyle={styles.gridContent}
           columnWrapperStyle={numColumns > 1 ? styles.gridColumnWrapper : undefined}
+          removeClippedSubviews={false}
           refreshControl={
             <RefreshControl
               refreshing={isRefreshing}
@@ -622,103 +626,101 @@ export default function MenuScreen ({ onNavigate }) {
       )}
 
       <Portal>
-        <Dialog
-          visible={Boolean(selectedItem)}
-          onDismiss={() => setSelectedItem(null)}
-          style={styles.detailDialog}
-        >
-          {selectedItem ? (
-            <>
-              <Dialog.Title style={styles.dialogTitle}>
-                {selectedItem.name}
-              </Dialog.Title>
-              <Dialog.ScrollArea style={styles.dialogScrollArea}>
-                <ScrollView contentContainerStyle={styles.dialogContent}>
-                  <View style={styles.dialogMetaRow}>
-                    <View style={styles.dialogCategoryBadge}>
-                      <Text style={styles.dialogCategoryText}>{selectedCategoryLabel}</Text>
-                    </View>
-                    <Text style={styles.dialogPrice}>{selectedItem.getFormattedPrice()}</Text>
-                    <View
+        {selectedItem ? (
+          <Dialog
+            visible
+            onDismiss={() => setSelectedItem(null)}
+            style={styles.detailDialog}
+          >
+            <Dialog.Title style={styles.dialogTitle}>
+              {selectedItem.name}
+            </Dialog.Title>
+            <Dialog.ScrollArea style={styles.dialogScrollArea}>
+              <ScrollView contentContainerStyle={styles.dialogContent}>
+                <View style={styles.dialogMetaRow}>
+                  <View style={styles.dialogCategoryBadge}>
+                    <Text style={styles.dialogCategoryText}>{selectedCategoryLabel}</Text>
+                  </View>
+                  <Text style={styles.dialogPrice}>{selectedItem.getFormattedPrice()}</Text>
+                  <View
+                    style={[
+                      styles.statusBadge,
+                      selectedItem.isAvailable ? styles.statusAvailable : styles.statusUnavailable
+                    ]}
+                  >
+                    <Text
                       style={[
-                        styles.statusBadge,
-                        selectedItem.isAvailable ? styles.statusAvailable : styles.statusUnavailable
+                        styles.statusBadgeText,
+                        selectedItem.isAvailable
+                          ? styles.statusAvailableText
+                          : styles.statusUnavailableText
                       ]}
                     >
-                      <Text
-                        style={[
-                          styles.statusBadgeText,
-                          selectedItem.isAvailable
-                            ? styles.statusAvailableText
-                            : styles.statusUnavailableText
-                        ]}
-                      >
-                        {selectedItem.isAvailable ? 'Available' : 'Unavailable'}
-                      </Text>
-                    </View>
+                      {selectedItem.isAvailable ? 'Available' : 'Unavailable'}
+                    </Text>
                   </View>
+                </View>
 
-                  <Text style={styles.dialogSectionLabel}>Ingredients & Description</Text>
-                  <Text style={styles.dialogBodyText}>
-                    {selectedItem.description || 'No description or ingredients listed.'}
-                  </Text>
+                <Text style={styles.dialogSectionLabel}>Ingredients & Description</Text>
+                <Text style={styles.dialogBodyText}>
+                  {selectedItem.description || 'No description or ingredients listed.'}
+                </Text>
 
-                  <View style={styles.kitchenMetaRow}>
-                    <View style={styles.kitchenMetaChip}>
-                      <Icon source='clock-outline' size={16} color={BEAN_SCENE_COLORS.darkBlue} />
-                      <Text style={styles.kitchenMetaText}>
-                        {selectedItem.metadata?.prepTimeMins ?? 10} mins prep
-                      </Text>
-                    </View>
-                    <View style={styles.kitchenMetaChip}>
-                      <Icon source='chili-mild' size={16} color={BEAN_SCENE_COLORS.darkBlue} />
-                      <Text style={styles.kitchenMetaText}>
-                        Spice: {selectedItem.metadata?.spiceLevel || 'None'}
-                      </Text>
-                    </View>
+                <View style={styles.kitchenMetaRow}>
+                  <View style={styles.kitchenMetaChip}>
+                    <Icon source='clock-outline' size={16} color={BEAN_SCENE_COLORS.darkBlue} />
+                    <Text style={styles.kitchenMetaText}>
+                      {selectedItem.metadata?.prepTimeMins ?? 10} mins prep
+                    </Text>
                   </View>
+                  <View style={styles.kitchenMetaChip}>
+                    <Icon source='chili-mild' size={16} color={BEAN_SCENE_COLORS.darkBlue} />
+                    <Text style={styles.kitchenMetaText}>
+                      Spice: {selectedItem.metadata?.spiceLevel || 'None'}
+                    </Text>
+                  </View>
+                </View>
 
-                  <Text style={styles.dialogSectionLabel}>Dietary & Allergen Flags</Text>
-                  {selectedItem.dietaryFlags.length > 0 ? (
-                    <View style={styles.dialogFlagsRow}>
-                      {selectedItem.dietaryFlags.map((flag) => (
-                        <View key={flag} style={styles.dialogFlagPill}>
-                          <Text style={styles.dialogFlagText}>{flag}</Text>
-                        </View>
-                      ))}
-                    </View>
-                  ) : (
-                    <Text style={styles.dialogBodyText}>None listed</Text>
-                  )}
-                </ScrollView>
-              </Dialog.ScrollArea>
+                <Text style={styles.dialogSectionLabel}>Dietary & Allergen Flags</Text>
+                {selectedItem.dietaryFlags.length > 0 ? (
+                  <View style={styles.dialogFlagsRow}>
+                    {selectedItem.dietaryFlags.map((flag) => (
+                      <View key={flag} style={styles.dialogFlagPill}>
+                        <Text style={styles.dialogFlagText}>{flag}</Text>
+                      </View>
+                    ))}
+                  </View>
+                ) : (
+                  <Text style={styles.dialogBodyText}>None listed</Text>
+                )}
+              </ScrollView>
+            </Dialog.ScrollArea>
 
-              <Dialog.Actions style={styles.dialogActions}>
-                <Button
-                  onPress={() => setSelectedItem(null)}
-                  textColor={BEAN_SCENE_COLORS.midBlue}
-                  contentStyle={styles.actionButtonContent}
-                >
-                  Close
-                </Button>
-                <Button
-                  mode='contained'
-                  icon='plus'
-                  disabled={!selectedItem.isAvailable}
-                  buttonColor={BEAN_SCENE_COLORS.lightBlue}
-                  textColor={BEAN_SCENE_COLORS.white}
-                  contentStyle={styles.actionButtonContent}
-                  onPress={() => {
-                    handleAddToOrder(selectedItem)
-                    setSelectedItem(null)
-                  }}
-                >
-                  Add to Order
-                </Button>
-              </Dialog.Actions>
-            </>
-          ) : null}
-        </Dialog>
+            <Dialog.Actions style={styles.dialogActions}>
+              <Button
+                onPress={() => setSelectedItem(null)}
+                textColor={BEAN_SCENE_COLORS.midBlue}
+                contentStyle={styles.actionButtonContent}
+              >
+                Close
+              </Button>
+              <Button
+                mode='contained'
+                icon='plus'
+                disabled={!selectedItem.isAvailable}
+                buttonColor={BEAN_SCENE_COLORS.lightBlue}
+                textColor={BEAN_SCENE_COLORS.white}
+                contentStyle={styles.actionButtonContent}
+                onPress={() => {
+                  handleAddToOrder(selectedItem)
+                  setSelectedItem(null)
+                }}
+              >
+                Add to Order
+              </Button>
+            </Dialog.Actions>
+          </Dialog>
+        ) : null}
       </Portal>
 
       <Snackbar
@@ -873,6 +875,9 @@ const styles = StyleSheet.create({
   },
   exactMatchBtnContent: {
     minHeight: 40
+  },
+  menuList: {
+    flex: 1
   },
   gridContent: {
     padding: 12,

@@ -1,4 +1,5 @@
-import React, { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { useAuth } from './AuthContext.js'
 import {
   addOrUpdateCartItem,
   createEmptyCartDraft,
@@ -17,7 +18,9 @@ const CartContext = createContext(null)
  * @returns {React.JSX.Element} CartContext provider tree.
  */
 export function CartProvider ({ children }) {
+  const { user } = useAuth()
   const [cart, setCart] = useState(() => createEmptyCartDraft())
+  const previousUserIdRef = useRef(user?.id || null)
 
   const addItem = useCallback((menuItem, options = {}) => {
     setCart((prev) => {
@@ -92,6 +95,14 @@ export function CartProvider ({ children }) {
   const clearCart = useCallback(() => {
     setCart(createEmptyCartDraft())
   }, [])
+
+  useEffect(() => {
+    const currentUserId = user?.id || null
+    if (!currentUserId || (previousUserIdRef.current && previousUserIdRef.current !== currentUserId)) {
+      clearCart()
+    }
+    previousUserIdRef.current = currentUserId
+  }, [user?.id, clearCart])
 
   const itemCount = useMemo(() => {
     return cart.items.reduce((sum, item) => sum + Number(item?.quantity || 0), 0)
