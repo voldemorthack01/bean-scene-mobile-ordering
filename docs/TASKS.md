@@ -56,7 +56,7 @@ Status key: `[ ]` Pending | `[-]` In Progress | `[x]` Complete
   - *Evidence unlocked:* 3.2.15, 3.2.19, 3.2.20.
 
 ## Phase 4 — Evidence Capture, Deployment & APK Release
-- [ ] **Task 4.1: Deploy Backend to Render + Verify CORS Pre-Flight & Swagger**
+- [X] **Task 4.1: Deploy Backend to Render + Verify CORS Pre-Flight & Swagger**
   - Deploy `backend/` to Render with Atlas `MONGODB_URI` & `JWT_SECRET`, point `mobile-app` API base URL to Render, capture Expo Web CORS `OPTIONS` pre-flight screenshot in DevTools.
   - *Evidence unlocked:* 3.2.18, 4.3.
 - [ ] **Task 4.2: MongoDB Compass Evidence, Debugging & Bug/Optimisation Log**
