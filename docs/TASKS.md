@@ -49,7 +49,7 @@ Status key: `[ ]` Pending | `[-]` In Progress | `[x]` Complete
   - Build `CartScreen.js` (Area tabs + `M1`–`B10` table selector, quantity steppers, per-item dietary/special requests, swipe-left remove, submit order).
   - Build `OrdersScreen.js` (`In-Progress` / `Completed` tabs in portrait, 2-col kitchen board in landscape, `#F8E8B5` highlighted special requests, swipe-left to mark completed, pull-to-refresh, `AppState` auto-refresh).
   - *Evidence unlocked:* 3.2.4, 3.2.5, 3.2.15.
-- [ ] **Task 3.3: Manager Screens — Menu/Category CRUD, Staff CRUD & Reports + Local File System**
+- [x] **Task 3.3: Manager Screens — Menu/Category CRUD, Staff CRUD & Reports + Local File System**
   - Build `ManageMenuScreen.js` (add/edit/delete menu items & categories + availability switch).
   - Build `ManageStaffScreen.js` (add/edit/delete staff accounts + password policy feedback).
   - Build `ReportsScreen.js` (KPI cards, area/category breakdown, and `src/utils/reportFileStorage.js` using `expo-file-system` `File`/`Paths` to write & read `bean_scene_order_report.json` on disk).
