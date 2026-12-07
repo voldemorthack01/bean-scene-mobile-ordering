@@ -35,7 +35,7 @@ Status key: `[ ]` Pending | `[-]` In Progress | `[x]` Complete
   - Create `src/auth/authStorage.js` (`AsyncStorage`) and `src/auth/authService.js`.
   - Create `src/utils/menuAlgorithms.js` (`sortMenuItemsByName` accent/case-insensitive + `binarySearchMenuItemByName`) and `src/utils/cartUtils.js` (`addOrUpdateCartItem` demonstrating pass-by-reference).
   - *Evidence unlocked:* 3.2.7, 3.2.8, 3.2.9, 3.2.12, 3.2.13, 3.2.14, 3.2.21.
-- [ ] **Task 2.3: Auth Context, Network/Offline Context, AppState Lifecycle & Responsive Navigation Shell**
+- [x] **Task 2.3: Auth Context, Network/Offline Context, AppState Lifecycle & Responsive Navigation Shell**
   - Build `AuthContext.js` and `NetworkContext.js` (`NetInfo` listener + `AppState` listener with proper unsubscribe cleanup).
   - Build `OfflineBanner.js` (`#EBC136`) and responsive navigation shell switching between Bottom Tabs (Portrait/Phone) and Left Navigation Rail (Landscape/Tablet) using `useWindowDimensions()`, dynamically hiding Manager routes from Staff.
   - Build `LoginScreen.js`.
